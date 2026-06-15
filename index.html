@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pedido Especial ❤️</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ff3131, #b30000, #ff1493);
+            background-size: 400% 400%;
+            animation: gradientBg 8s ease infinite;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+        }
+
+        @keyframes gradientBg {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            text-align: center;
+            background: rgba(0, 0, 0, 0.25);
+            padding: 50px 30px;
+            border-radius: 25px;
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.4), 0 0 80px rgba(255, 20, 147, 0.3);
+            color: white;
+            width: 95%;
+            max-width: 420px;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            animation: slideIn 0.8s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            font-size: clamp(24px, 8vw, 36px);
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            letter-spacing: 1px;
+        }
+
+        .subtitle {
+            font-size: 16px;
+            opacity: 0.9;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        .buttons-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 18px 40px;
+            border: none;
+            border-radius: 25px;
+            font-size: clamp(16px, 4vw, 22px);
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        #sim {
+            background: linear-gradient(135deg, #ff8080, #ff1493);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #sim:hover {
+            transform: scale(1.08);
+            box-shadow: 0 8px 25px rgba(255, 20, 147, 0.5);
+        }
+
+        #sim:active {
+            transform: scale(0.98);
+        }
+
+        #nao {
+            background: white;
+            color: #ff1493;
+            font-weight: bold;
+            position: relative;
+        }
+
+        #nao:hover:not(.hidden) {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        #nao.hidden {
+            display: none !important;
+        }
+
+        .hearts {
+            position: fixed;
+            font-size: clamp(20px, 5vw, 40px);
+            pointer-events: none;
+            animation: subir 4s linear infinite;
+            text-shadow: 0 0 10px rgba(255, 20, 147, 0.8);
+        }
+
+        @keyframes subir {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-10vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .confetti {
+            position: fixed;
+            pointer-events: none;
+            animation: confettiFall 3s linear forwards;
+        }
+
+        @keyframes confettiFall {
+            to {
+                transform: translateY(100vh) rotateZ(720deg);
+                opacity: 0;
+            }
+        }
+
+        .celebration-screen {
+            text-align: center;
+            color: white;
+            font-family: Arial;
+            animation: celebrationIn 0.8s ease-out;
+        }
+
+        @keyframes celebrationIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .celebration-screen h1 {
+            font-size: clamp(28px, 10vw, 48px);
+            margin-bottom: 20px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .celebration-screen h2 {
+            font-size: clamp(20px, 6vw, 32px);
+            margin-bottom: 30px;
+        }
+
+        .celebration-screen p {
+            font-size: 18px;
+            margin: 15px 0;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 30px 20px;
+                width: 90%;
+            }
+
+            button {
+                padding: 15px 30px;
+            }
+        }
+
+        .warning {
+            font-size: 14px;
+            margin-top: 20px;
+            opacity: 0.8;
+            font-style: italic;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container" id="mainContainer">
+    <h1 id="pergunta">Vamos namorar? ❤️</h1>
+    <p class="subtitle">Responde com carinho...</p>
+
+    <div class="buttons-container">
+        <button id="sim" onclick="clicouSim()">💗 SIM 💗</button>
+        <button id="nao">Não (tenta clicar 😏)</button>
+    </div>
+
+    <p class="warning">⚠️ Aviso: O botão "Não" é mais rápido que você!</p>
+</div>
+
+<script>
+    let tentativas = 0;
+    const botaoNao = document.getElementById("nao");
+    const pergunta = document.getElementById("pergunta");
+    const mainContainer = document.getElementById("mainContainer");
+
+    // Música de fundo
+    function playBackgroundMusic() {
+        const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        const oscillator = audioContext.createOscillator();
+        const gainNode = audioContext.createGain();
+        
+        oscillator.connect(gainNode);
+        gainNode.connect(audioContext.destination);
+        
+        gainNode.gain.setValueAtTime(0, audioContext.currentTime);
+        gainNode.gain.linearRampToValueAtTime(0.1, audioContext.currentTime + 0.1);
+        
+        oscillator.frequency.setValueAtTime(523.25, audioContext.currentTime);
+        oscillator.stop(audioContext.currentTime + 0.2);
+    }
+
+    // Som de sucesso
+    function playSuccessSound() {
+        const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        const notes = [523.25, 659.25, 783.99]; // Do, Mi, Sol
+        
+        notes.forEach((freq, index) => {
+            const osc = audioContext.createOscillator();
+            const gain = audioContext.createGain();
+            
+            osc.connect(gain);
+            gain.connect(audioContext.destination);
+            
+            gain.gain.setValueAtTime(0.1, audioContext.currentTime + index * 0.1);
+            gain.gain.linearRampToValueAtTime(0, audioContext.currentTime + index * 0.1 + 0.2);
+            
+            osc.frequency.setValueAtTime(freq, audioContext.currentTime + index * 0.1);
+            osc.stop(audioContext.currentTime + index * 0.1 + 0.2);
+        });
+    }
+
+    // Evento para o botão "Não"
+    botaoNao.addEventListener("mouseover", () => {
+        if (tentativas === 0) {
+            botaoNao.style.position = "absolute";
+            botaoNao.style.left = Math.random() * (window.innerWidth - 150) + "px";
+            botaoNao.style.top = Math.random() * (window.innerHeight - 60) + "px";
+            tentativas++;
+        } else {
+            pergunta.innerHTML = "Vc vai namorar comigo sim!! 😡❤️";
+            botaoNao.classList.add("hidden");
+            playBackgroundMusic();
+        }
+    });
+
+    // Toque em mobile
+    botaoNao.addEventListener("touchstart", () => {
+        if (tentativas === 0) {
+            botaoNao.style.position = "absolute";
+            botaoNao.style.left = Math.random() * (window.innerWidth - 150) + "px";
+            botaoNao.style.top = Math.random() * (window.innerHeight - 60) + "px";
+            tentativas++;
+        }
+    });
+
+    // Função para criar corações
+    function criarCoracao() {
+        let heart = document.createElement("div");
+        heart.classList.add("hearts");
+        heart.innerHTML = "🖤";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.top = "100vh";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 4000);
+    }
+
+    // Função para criar confete
+    function criarConfete() {
+        const emojis = ["🎉", "💕", "💖", "💝", "🌹", "💐", "✨", "⭐"];
+        
+        for (let i = 0; i < 50; i++) {
+            setTimeout(() => {
+                let confete = document.createElement("div");
+                confete.classList.add("confetti");
+                confete.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+                confete.style.left = Math.random() * 100 + "vw";
+                confete.style.top = "-50px";
+                confete.style.fontSize = Math.random() * 20 + 20 + "px";
+                confete.style.opacity = "1";
+                confete.style.transform = `translateX(${Math.random() * 200 - 100}px)`;
+                document.body.appendChild(confete);
+
+                setTimeout(() => confete.remove(), 3000);
+            }, i * 30);
+        }
+    }
+
+    // Função ao clicar em SIM
+    function clicouSim() {
+        playSuccessSound();
+        criarConfete();
+        
+        mainContainer.style.animation = "slideOut 0.8s ease-out forwards";
+        
+        setTimeout(() => {
+            document.body.innerHTML = `
+                <div class="celebration-screen">
+                    <h1>🎉 Que ótimo que vc quer! 🎉</h1>
+                    <h2>Quando podemos começar? 😏💕</h2>
+                    <p>Você acabou de fazer alguém MUITO feliz! 💖</p>
+                    <p style="margin-top: 40px; font-size: 14px; opacity: 0.8;">Te amo! 💝</p>
+                </div>
+            `;
+            criarConfete();
+        }, 500);
+    }
+
+    // Animação de saída
+    const style = document.createElement('style');
+    style.textContent = `
+        @keyframes slideOut {
+            to {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+        }
+    `;
+    document.head.appendChild(style);
+
+    // Inicia corações caindo
+    setInterval(criarCoracao, 700);
+
+    // Toca som ao carregar
+    document.addEventListener('click', () => {
+        playBackgroundMusic();
+    }, { once: true });
+</script>
+
+</body>
+</html>
